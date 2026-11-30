@@ -8,9 +8,8 @@ Markdown
 
 ## 🔄 데이터 수집 우선순위  ( 다음 금융 '실시간 검색 순위 ) 네이버 실패
 
-1. **네이버 금융 '검색상위 종목'** (`https://finance.naver.com/sise/lastsearch2.naver`) — 실시간 검색 순위 TOP 20 수집
-2. **다음 금융 '실시간 검색 순위'** (`https://finance.daum.net/api/search/ranks?limit=20`) — JSON API 기반 검색 순위 수집
-3. **네이버 모바일 증권 시가총액 상위** (`https://m.stock.naver.com/api/stocks/marketValue/KOSPI`) — 대체 데이터(시가총액 기준)
+1. *다음 금융 '실시간 검색 순위'** (`https://finance.daum.net/api/search/ranks?limit=20`) — JSON API 기반 검색 순위 수집
+  
 4. **FinanceDataReader 시가총액 상위** — 최후의 대체 데이터(KOSPI/KOSDAQ 시가총액 기준)
 
 * 앞선 소스가 오류를 내거나 수집 개수가 부족(5개 미만)하면 다음 소스로 자동 이동합니다.
