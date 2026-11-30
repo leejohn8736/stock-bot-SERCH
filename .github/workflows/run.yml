@@ -1,48 +1,32 @@
-name: 한국 주식 실시간 순위
+name: run-stock-bot
 
 on:
-  repository_dispatch:
-    types: [wake_up]   # 1차: cron-job.org 웹훅 신호 수신용
-  workflow_dispatch:
+  workflow_dispatch:        # Actions 탭에서 수동 실행 (처음 한 번 눌러주세요)
+  schedule:
+    - cron: "0 */4 * * *"   # 4시간마다 다음 실행을 예약 (UTC 기준)
 
-permissions:
-  contents: write   # data/ranking.json 자동 커밋용
-
+# 한 번에 하나만 실행. 새 실행은 앞 실행이 끝날 때까지 대기했다가 바로 이어서 시작
 concurrency:
-  group: korea-stock-rank
+  group: stock-bot
   cancel-in-progress: false
 
 jobs:
-  run-bot:
+  run:
     runs-on: ubuntu-latest
+    timeout-minutes: 358    # GitHub Actions 1회 최대 6시간 제한보다 짧게
+
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-          cache: 'pip'
+          python-version: "3.11"
+          cache: pip
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+      - run: pip install -r requirements.txt
 
-      - name: Run main.py
+      - name: Run bot
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
-        run: python main.py
-
-      - name: Commit ranking.json
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ranking.json 2>/dev/null || true
-          git diff --staged --quiet || (git commit -m "Update ranking.json" && git push)
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        # 350분 후 정상 종료(124)시키면 대기 중인 다음 실행이 바로 이어받음
+        run: timeout 350m python main.py || [ $? -eq 124 ]
