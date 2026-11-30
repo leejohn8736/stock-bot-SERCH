@@ -2,6 +2,8 @@ name: run-stock-bot
 
 on:
   workflow_dispatch:        # Actions 탭에서 수동 실행 (처음 한 번 눌러주세요)
+  repository_dispatch:      # cron-job.org가 깨우는 용도
+    types: [wake_up]
   schedule:
     - cron: "0 */4 * * *"   # 4시간마다 다음 실행을 예약 (UTC 기준)
 
