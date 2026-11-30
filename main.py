@@ -125,7 +125,7 @@ def fetch_news(name, count=NEWS_COUNT):
 
 # ---------- 메시지 만들기 ----------
 def build_message(name, code):
-    page_url = f"https://finance.naver.com/item/main.naver?code={code}"
+    page_url = f"https://stock.naver.com/domestic/stock/{code}/price"
     google_news_url = f"https://news.google.com/search?q={quote(name)}&hl=ko&gl=KR&ceid=KR:ko"
 
     lines = [
