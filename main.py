@@ -17,7 +17,7 @@ from telegram.ext import (
 )
 
 load_dotenv()
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN") or os.getenv("BOT_TOKEN")
 NEWS_COUNT = 3  # 보여줄 뉴스 개수
 
 
@@ -145,7 +145,7 @@ async def post_init(app: Application):
 
 def main():
     if not BOT_TOKEN:
-        raise SystemExit(".env 파일에 BOT_TOKEN을 설정하세요.")
+        raise SystemExit("TELEGRAM_BOT_TOKEN이 없습니다. 깃허브 Repository secrets 또는 .env에 TELEGRAM_BOT_TOKEN을 설정하세요.")
 
     app = Application.builder().token(BOT_TOKEN).post_init(post_init).build()
     app.add_handler(CommandHandler("start", start))
