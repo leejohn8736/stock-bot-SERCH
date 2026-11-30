@@ -29,7 +29,7 @@ stock-bot/
 
 1. 텔레그램 `@BotFather`에게 `/newbot`을 보내 봇을 만들고 **토큰**을 받습니다.
 2. 이 폴더를 **Public** 저장소로 올립니다.
-3. 저장소 **Settings → Secrets and variables → Actions**에서 `BOT_TOKEN`을 등록합니다.
+3. 저장소 **Settings → Secrets and variables → Actions**에서 `TELEGRAM_BOT_TOKEN`을 등록합니다(이미 있으면 그대로 사용).
 4. **Actions** 탭 → `run-stock-bot` → **Run workflow**를 한 번 눌러 시작합니다.
 
 이후에는 4시간마다 자동으로 이어서 실행되어, PC가 꺼져 있어도 모바일에서 사용할 수 있습니다.
@@ -47,7 +47,7 @@ SK하이닉스,000660
 
 ```bash
 pip install -r requirements.txt
-echo "BOT_TOKEN=발급받은토큰" > .env
+echo "TELEGRAM_BOT_TOKEN=발급받은토큰" > .env
 python main.py
 ```
 
@@ -58,4 +58,3 @@ python main.py
 - 뉴스는 구글뉴스 RSS를 사용하며 API 키가 필요 없습니다.
 - 저장소에 60일 동안 활동이 없으면 자동 실행이 꺼질 수 있습니다. 그때는 Actions 탭에서 다시 켜세요.
 - 24시간 안정적인 운영이 필요하면 Railway, Render 같은 호스팅을 권장합니다.
-
